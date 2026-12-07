@@ -7,6 +7,13 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("-at_install", "post_install")
 class TestSaleAnalyticTag(BaseCommon):
+    _test_user_groups = (
+        "sales_team.group_sale_salesman_all_leads",
+        "account.group_account_invoice",
+        "analytic.group_analytic_accounting",
+        "account_analytic_tag.group_analytic_tags",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
